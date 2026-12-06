@@ -1,0 +1,96 @@
+[
+  {
+    "id": "mandarin-transcription-api",
+    "eyebrow": "speech · fine-tuning · Feb 2027",
+    "title": "Whisper that writes Taiwanese Mandarin the way Taiwan does",
+    "summary": "LoRA fine-tuned whisper-small on Common Voice zh-TW, served as an API that subtitles YouTube videos.",
+    "body": "Off-the-shelf Whisper often answers zh-TW speech in Simplified characters and mainland vocabulary. I LoRA fine-tuned whisper-small on Common Voice zh-TW, tracked every run in MLflow, gated each new model on character error rate against the one in production, and served it as an API that subtitles YouTube videos side by side with the baseline.",
+    "metrics": [
+      { "label": "test CER, baseline → fine-tuned", "value": "[X]% → [Y]%" },
+      { "label": "p95 latency, 30 s clip, CPU", "value": "[N] s" }
+    ],
+    "pipeline": [
+      { "title": "Common Voice zh-TW", "detail": "train / dev / test" },
+      { "title": "Normalize text", "detail": "Traditional, punctuation" },
+      {
+        "title": "LoRA fine-tune",
+        "detail": "whisper-small · peft",
+        "highlight": true
+      },
+      { "title": "Eval gate", "detail": "CER vs registered model" },
+      { "title": "FastAPI + Docker", "detail": "AWS, CPU inference" },
+      { "title": "YouTube demo", "detail": ".vtt, baseline vs mine" }
+    ],
+    "caption": "training to serving, one pipeline",
+    "tags": [
+      "transformers",
+      "peft / LoRA",
+      "MLflow",
+      "FastAPI",
+      "Docker",
+      "AWS"
+    ],
+    "links": [
+      {
+        "label": "Code",
+        "href": "https://github.com/abe1144/mandarin-transcription-api"
+      },
+      { "label": "Write-up", "href": "#" },
+      { "label": "Live demo", "href": "#" }
+    ]
+  },
+  {
+    "id": "rag-app",
+    "eyebrow": "LLM · retrieval · Mar 2027",
+    "title": "Ask the CRA a question, get an answer with its sources",
+    "summary": "Retrieval-augmented QA over Canadian tax guidance, with hybrid retrieval, citations and evals in CI.",
+    "body": "Retrieval-augmented QA over Canada Revenue Agency guidance, built without a framework so every stage is visible. Chunks keep their tax year, retrieval is hybrid and reranked, and when the corpus can't support an answer it says so. Every change is measured against a hand-written eval set, and CI fails if recall drops.",
+    "metrics": [
+      { "label": "retrieval recall@5 / MRR", "value": "[0.00] / [0.00]" },
+      { "label": "answers judged correct", "value": "[N]%" }
+    ],
+    "pipeline": [
+      { "title": "CRA guidance", "detail": "manifest, tax year" },
+      { "title": "Parse + chunk", "detail": "metadata kept" },
+      { "title": "Embed + index", "detail": "[VECTOR DB]" },
+      {
+        "title": "Hybrid retrieve",
+        "detail": "BM25 + vector, rerank",
+        "highlight": true
+      },
+      { "title": "Generate", "detail": "Gemini, cited" },
+      { "title": "FastAPI + Docker", "detail": "[AWS or GCP]" }
+    ],
+    "caption": "evals run in CI and fail the build if recall drops",
+    "tags": ["Python", "BM25", "embeddings", "Gemini API", "FastAPI", "Docker"],
+    "links": [
+      { "label": "Code", "href": "https://github.com/abe1144/rag-app" },
+      { "label": "Write-up", "href": "#" },
+      { "label": "Try it", "href": "#" }
+    ]
+  },
+  {
+    "id": "ml-from-scratch",
+    "eyebrow": "fundamentals · ongoing",
+    "title": "Classic ML, rebuilt in NumPy and tested against scikit-learn",
+    "summary": "From the normal equation to an MLP with backprop by hand, each checked against the library version.",
+    "body": "Eleven classic algorithms rebuilt in NumPy. Each ships with tests that compare it to scikit-learn, numerical gradient checks where gradients exist, and a short note on what the library hides. Self-attention is next.",
+    "metrics": [
+      { "label": "algorithms done", "value": "[N] / 11" },
+      { "label": "tests vs scikit-learn", "value": "[N] passing" }
+    ],
+    "pipeline": [
+      { "title": "Linear models", "detail": "OLS, ridge, logistic" },
+      { "title": "Neighbours + trees", "detail": "kNN, CART" },
+      { "title": "Ensembles", "detail": "forest, boosting", "highlight": true },
+      { "title": "Unsupervised", "detail": "k-means, PCA" },
+      { "title": "Neural nets", "detail": "MLP, Adam, dropout" }
+    ],
+    "caption": "each stage reuses the utilities built before it",
+    "tags": ["NumPy", "pytest", "scikit-learn"],
+    "links": [
+      { "label": "Code", "href": "https://github.com/abe1144/ml-from-scratch" },
+      { "label": "Notes", "href": "#" }
+    ]
+  }
+]

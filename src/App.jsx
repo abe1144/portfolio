@@ -1,12 +1,22 @@
-import './App.css'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import Contact from './components/Contact'
+import site from './data/site.json'
+import experience from './data/experience.json'
+import projects from './data/projects.json'
 
-function App() {
+export default function App() {
   return (
-    <div>
-      <h1>Abraham Lin</h1>
-      <p>Data Scientist moving into ML Engineering</p>
-    </div>
+    <>
+      <Header name={site.name} resume={site.links.resume} />
+      <main>
+        <Hero site={site} />
+        <Experience jobs={experience} education={site.education} />
+        <Projects projects={projects} />
+      </main>
+      <Contact links={site.links} />
+    </>
   )
 }
-
-export default App

@@ -1,0 +1,57 @@
+.figure {
+  margin: 0;
+  padding: 20px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.step {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid #2a313c;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.step small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.highlight {
+  border-color: var(--accent);
+}
+
+.arrow {
+  flex: 0 0 auto;
+  color: #5a6472;
+}
+
+.caption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}

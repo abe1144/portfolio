@@ -1,0 +1,21 @@
+{
+  "name": "Abraham Lin",
+  "role": "ML engineer",
+  "location": "[CITY], Canada",
+  "lookingFor": "MLE roles",
+  "intro": "Senior Data Scientist with four years of building and shipping models at a Canadian bank. Now working as an ML engineer: fine-tuning, retrieval, evaluation, and the Docker, FastAPI and cloud work it takes to ship them.",
+  "typedPrefix": "I build",
+  "typedPhrases": [
+    "ML services, not notebooks.",
+    "speech models for Taiwanese Mandarin.",
+    "retrieval that cites its sources.",
+    "classic ML from the equations up."
+  ],
+  "links": {
+    "github": "https://github.com/abe1144",
+    "linkedin": "https://www.linkedin.com/in/abraham-lin-8409ab6b/",
+    "email": "[EMAIL]",
+    "resume": "/resume.pdf"
+  },
+  "education": "MSc Statistics and Data Science, KU Leuven · BMath, Statistics and Business, University of Waterloo"
+}

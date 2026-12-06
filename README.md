@@ -1,16 +1,58 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site for Abraham Lin, ML engineer. Vite + React, CSS Modules, no UI library.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # static files in dist/
+npm run lint
+```
 
-## React Compiler
+## Edit content
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All content lives in `src/data/`. You never need to touch components to update the site.
 
-## Expanding the ESLint configuration
+| File              | What it holds                                                                    |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `site.json`       | Name, intro, typing phrases in the hero, links (GitHub, LinkedIn, email, resume) |
+| `experience.json` | Work history, newest first                                                       |
+| `projects.json`   | Project cards and their pop-out details                                          |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Add a project
+
+Append one object to `src/data/projects.json`. The grid picks it up automatically.
+
+```json
+{
+  "id": "my-new-project",
+  "eyebrow": "domain · tag · date",
+  "title": "One-line pitch",
+  "summary": "Shown on the card.",
+  "body": "Full write-up shown in the pop-out.",
+  "metrics": [
+    {
+      "label": "headline metric (first one shows on the card)",
+      "value": "0.00"
+    }
+  ],
+  "pipeline": [
+    { "title": "Stage", "detail": "short detail", "highlight": true }
+  ],
+  "caption": "what the diagram shows",
+  "tags": ["Python"],
+  "links": [
+    { "label": "Code", "href": "https://github.com/abe1144/my-new-project" }
+  ]
+}
+```
+
+### Resume
+
+Put the PDF at `public/resume.pdf`. The header and contact buttons link to `/resume.pdf`.
+
+## Still to fill in
+
+Search for `[` in `src/data/` to find placeholders: bank name and start date, city, email, and project metrics once the projects ship.
