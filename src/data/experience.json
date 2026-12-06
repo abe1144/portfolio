@@ -1,0 +1,38 @@
+[
+  {
+    "dates": "[START] – present",
+    "role": "Senior Data Scientist",
+    "org": "[BANK]",
+    "place": "Toronto, Canada",
+    "summary": "[2 to 3 lines: the models you built and shipped, who used them, and one result with a number.]",
+    "current": true
+  },
+  {
+    "dates": "Jan 2019 – Sep 2020",
+    "role": "Data Analyst",
+    "org": "VetSuccess",
+    "place": "Toronto, Canada",
+    "summary": "Built a similarity-learning model that linked siloed data sources, and a statistical model of what drives a successful veterinary practice."
+  },
+  {
+    "dates": "May 2018 – Jan 2019",
+    "role": "Data Analyst / Solutions Architect",
+    "org": "GroupBy Inc.",
+    "place": "Toronto, Canada",
+    "summary": "Enriched e-commerce product data with text mining and image clustering. My Python colour-detection script cut manual curation by 10%. Later built technical demos for presales."
+  },
+  {
+    "dates": "May 2017 – Sep 2017",
+    "role": "Data Scientist (intern)",
+    "org": "SAP",
+    "place": "Waterloo, Canada",
+    "summary": "Built a movie recommendation model for TIFF that doubled click-through and conversion rates."
+  },
+  {
+    "dates": "Sep 2016 – Dec 2016",
+    "role": "Survey Methodologist (intern)",
+    "org": "Statistics Canada",
+    "place": "Ottawa, Canada",
+    "summary": "Logistic regression to better select valid travellers in survey samples, and a Monte Carlo study to choose an imputation method for non-response bias."
+  }
+]
